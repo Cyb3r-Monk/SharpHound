@@ -35,7 +35,7 @@ jobs:
         run: dotnet restore
 
       - name: Build
-        run: dotnet build -c ${{ matrix.release.type }} -p:Version=0.0.0-rolling+${{ github.sha }}
+        run: dotnet build -c ${{ matrix.release.type }} -p:Platform=x64 -p:Version=0.0.0-rolling+${{ github.sha }}
 
       - name: Zip
         if: "! startsWith(github.event_name, 'pull_request')"
